@@ -16,7 +16,7 @@ export default function BrandIntro() {
     if (existingSp) existingSp.remove();
 
     const logoSrc = '/images/logo/logo_full.webp';
-    const templeSrc = '/images/hero/intro_temple.webp';
+    const templeSrc = '/images/hero/intro_temple.jpg';
     const templeMobileSrc = '/images/hero/intro_temple_mobile.webp';
 
     const sp = document.createElement('div');
