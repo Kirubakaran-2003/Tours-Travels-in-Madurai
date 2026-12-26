@@ -9,18 +9,17 @@ export const BUSINESS_INFO = {
 
 export const HERO_SLIDES = [
   {
-    image: '/images/hero/meenakshi_amman_temple.webp',
-    wideImage: '/images/hero/meenakshi_amman_temple_wide.webp',
+    image: '/images/hero/hero_meenakshi_temple.jpg',
     pos: 'center center',
     place: 'Meenakshi Amman Temple',
-    sub: 'Madurai · Temple towers & the Golden Lotus Tank',
+    sub: 'Madurai · Temple Towers & Golden Sanctum',
     tag: 'Madurai Heritage Tours',
     title: 'Meenakshi Amman Temple Darshan',
     desc: 'Doorstep pickup, temple visit and city tour in a clean AC cab with a friendly local chauffeur.'
   },
   {
-    image: '/images/hero/thirumalai_nayakkar_mahal.webp',
-    pos: '50% 60%',
+    image: '/images/hero/hero_thirumalai_mahal.jpg',
+    pos: 'center center',
     place: 'Thirumalai Nayakkar Mahal',
     sub: 'Madurai · Built in 1636',
     tag: 'Palace & Culture Tours',
@@ -28,31 +27,13 @@ export const HERO_SLIDES = [
     desc: 'Explore Indo-Saracenic grandeur, giant pillars and the evening light and sound show in comfort.'
   },
   {
-    image: '/images/hero/madurai_city_by_night.jpg',
+    image: '/images/hero/hero_alagar_kovil.jpg',
     pos: 'center center',
-    place: 'Madurai City by Night',
-    sub: 'The Sleepless Temple City',
-    tag: 'City Sightseeing Packages',
-    title: 'Discover the Temple City',
-    desc: 'Glowing gopurams, famous street food and safe late-night drops with trusted drivers.'
-  },
-  {
-    image: '/images/hero/meenakshi_gopuram_sunset.webp',
-    pos: '50% 28%',
-    place: 'Meenakshi Temple Gopuram',
-    sub: 'Madurai · Sunset glow on the east tower',
-    tag: 'Spiritual & Outstation Circuits',
-    title: 'Temple Towers & Sacred Circuits',
-    desc: 'Madurai Meenakshi, Rameswaram & Palani pilgrimages with trusted chauffeurs.'
-  },
-  {
-    image: '/images/hero/madurai_skyline.webp',
-    pos: '50% 50%',
-    place: 'Madurai Skyline',
-    sub: 'Gopuram views across the city',
-    tag: 'Outstation & Airport Drops',
-    title: 'Anywhere Across Tamil Nadu',
-    desc: 'Fixed transparent per-km tariffs. Zero hidden charges, 24/7 doorstep pickup.'
+    place: 'Alagar Kovil Temple',
+    sub: 'Madurai · Azhagar Hills & Kallazhagar Shrine',
+    tag: 'Hill Temple & Outstation Tours',
+    title: 'Alagar Kovil Temple Darshan',
+    desc: 'Scenic drive to the lush Azhagar foothills & sacred Kallazhagar temple with trusted drivers.'
   }
 ];
 
