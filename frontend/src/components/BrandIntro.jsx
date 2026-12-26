@@ -23,7 +23,7 @@ export default function BrandIntro() {
     sp.id = 'sp';
 
     let html = '<button id="spskip" type="button">Skip &rsaquo;</button><div class="strips">';
-    html += `<picture class="w-full h-full block"><source media="(min-width: 768px)" srcset="${templeSrc}" /><img class="sp-bg-img" src="${templeMobileSrc}" alt="Meenakshi Amman Temple Madurai" decoding="sync" fetchpriority="high" /></picture>`;
+    html += `<picture class="sp-pic"><source media="(min-width: 768px)" srcset="${templeSrc}" /><img class="sp-bg-img" src="${templeMobileSrc}" alt="Meenakshi Amman Temple Madurai" decoding="sync" fetchpriority="high" /></picture>`;
     html += '</div><div class="fr"></div>';
 
     const bands = [

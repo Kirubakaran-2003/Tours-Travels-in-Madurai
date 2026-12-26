@@ -10,6 +10,7 @@ body:not(.go){overflow:hidden}
 #sp{transition:opacity 1.1s cubic-bezier(.4,0,.2,1),filter 1.1s cubic-bezier(.4,0,.2,1)!important}
 #sp.open{opacity:0!important;filter:blur(22px)!important;pointer-events:none!important}
 #sp .strips{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;animation:none!important}
+#sp .sp-pic{display:block;width:100%;height:100%}
 #sp .sp-bg-img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block;pointer-events:none}
 @media (min-width:768px){#sp .sp-bg-img{object-position:center center}}
 #sp .strips:after{content:none!important;display:none!important}
