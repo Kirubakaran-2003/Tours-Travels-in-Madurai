@@ -17,12 +17,13 @@ export default function BrandIntro() {
 
     const logoSrc = '/images/logo/logo_full.webp';
     const templeSrc = '/images/hero/intro_temple.webp';
+    const templeMobileSrc = '/images/hero/intro_temple_mobile.webp';
 
     const sp = document.createElement('div');
     sp.id = 'sp';
 
     let html = '<button id="spskip" type="button">Skip &rsaquo;</button><div class="strips">';
-    html += `<img class="sp-bg-img" src="${templeSrc}" alt="Meenakshi Amman Temple Madurai" decoding="sync" fetchpriority="high" />`;
+    html += `<picture class="w-full h-full block"><source media="(min-width: 768px)" srcset="${templeSrc}" /><img class="sp-bg-img" src="${templeMobileSrc}" alt="Meenakshi Amman Temple Madurai" decoding="sync" fetchpriority="high" /></picture>`;
     html += '</div><div class="fr"></div>';
 
     const bands = [
