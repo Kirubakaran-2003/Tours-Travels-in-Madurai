@@ -1,0 +1,13 @@
+# Robots.txt for Tours and Travels in Madurai
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /images/
+
+Sitemap: https://www.toursandtravelsinmadurai.in/sitemap.xml
