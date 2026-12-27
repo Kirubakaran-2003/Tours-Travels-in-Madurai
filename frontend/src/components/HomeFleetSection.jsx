@@ -61,15 +61,14 @@ export default function HomeFleetSection({ vehicles = [] }) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-xs font-black uppercase tracking-wider text-amber-400">
-              Sedan Taxi • Innova Crysta • 12 &amp; 17 Seater Tempo Traveller
+              Sedan (4+1) • Innova AC • Innova Crysta • 14 &amp; 18 Seater Tempo Traveller
             </span>
             <h2 className="text-3xl sm:text-4xl font-black mt-1">
               Pick Your Perfect Ride in Madurai
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-              Book a low price 4 seater Sedan taxi (Dzire or Etios), 7 seater Innova Crysta hire in
-              Madurai, or luxury 12 &amp; 17 seater Tempo Traveller on rent for Tamil Nadu family
-              tours and marriages.
+              Outstation packages with transparent per day rent + running kilometre tariffs for
+              Sedan AC (4+1), Innova AC, Innova Crysta AC, and 14 &amp; 18 seater Tempo Travellers.
             </p>
           </div>
           <Link
@@ -159,13 +158,9 @@ export default function HomeFleetSection({ vehicles = [] }) {
               <div>
                 <h3 className="text-2xl sm:text-3xl font-black text-white">{active.name}</h3>
                 <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                  {active.id === 'dzire' || active.id === 'etios'
-                    ? `Low price 4 seater Sedan taxi in Madurai for Madurai to Chennai & Kodaikanal trips · ${active.outstation?.oneWay}`
-                    : active.id === 'innova-crysta' || active.id === 'innova'
-                    ? `7 seater Innova Crysta hire in Madurai for airport taxi & Tamil Nadu tours · ${active.outstation?.oneWay}`
-                    : active.id === 'tempo-12' || active.id === 'tempo-18'
-                    ? `Luxury Tempo Traveller on rent in Madurai for family tour & marriage · ${active.outstation?.oneWay}`
-                    : `${active.outstation?.oneWay} · Min ${active.outstation?.minKm} · Driver Batta ${active.outstation?.driverBatta}`}
+                  Outstation Package: <span className="text-amber-300 font-bold">{active.dayRental?.perDay}</span> +{' '}
+                  <span className="text-amber-300 font-bold">{active.dayRental?.runningKm}</span> running km ·{' '}
+                  {active.dayRental?.terms}
                 </p>
               </div>
 

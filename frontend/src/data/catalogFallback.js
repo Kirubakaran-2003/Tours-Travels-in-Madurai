@@ -31,10 +31,10 @@ export const DEFAULT_CATALOG = {
   vehicles: [
     {
       id: 'dzire',
-      name: 'Swift Dzire AC',
+      name: 'Swift Dzire AC (Sedan 4+1)',
       category: 'Sedan',
-      seats: 'Up to 4 passengers',
-      seatsCount: '4 Seats',
+      seats: '4+1 Capacity',
+      seatsCount: '4+1 Seats',
       luggage: '2 Large Bags',
       bagsCount: '2 Bags',
       ac: 'Air conditioning',
@@ -47,28 +47,28 @@ export const DEFAULT_CATALOG = {
       runningKmRate: 11,
       carPhoto: '/images/cars/dzire.webp',
       recommended: false,
-      features: ['Up to 4 passengers', 'Air conditioning', 'Sedan comfort', 'Clean & sanitized'],
+      features: ['4+1 Seating Capacity', 'Air conditioning', 'Sedan comfort', 'Clean & sanitized'],
       outstation: {
         rate: '₹13/km (Round Trip)',
         oneWay: '₹14/km (One Way)',
         minKm: '250 km / Day',
         driverBatta: '₹300 / Day',
-        notes: 'Tollgate, parking, permit charges borne by customer'
+        notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
       },
       dayRental: {
-        perDay: '₹1,600/day',
-        runningKm: '₹11/km',
+        perDay: '₹1,600 / Day',
+        runningKm: '₹11 / Km',
         minKm: '250 km',
-        kmCharges: '₹13/km',
+        kmCharges: '₹11/km',
         terms: 'Tollgate, parking, driver allowance, hills & state permit extra'
       }
     },
     {
       id: 'etios',
-      name: 'Toyota Etios AC',
+      name: 'Toyota Etios AC (Sedan 4+1)',
       category: 'Sedan',
-      seats: 'Up to 4 passengers',
-      seatsCount: '4 Seats',
+      seats: '4+1 Capacity',
+      seatsCount: '4+1 Seats',
       luggage: 'Extra Large Boot',
       bagsCount: '3 Bags',
       ac: 'Air conditioning',
@@ -81,19 +81,19 @@ export const DEFAULT_CATALOG = {
       runningKmRate: 11,
       carPhoto: '/images/cars/etios.webp',
       recommended: false,
-      features: ['Up to 4 passengers', 'Spacious legroom', 'Huge luggage space', 'Smooth highway drive'],
+      features: ['4+1 Seating Capacity', 'Spacious legroom', 'Huge luggage space', 'Smooth highway drive'],
       outstation: {
         rate: '₹13/km (Round Trip)',
         oneWay: '₹14/km (One Way)',
         minKm: '250 km / Day',
         driverBatta: '₹300 / Day',
-        notes: 'Tollgate, parking, permit charges borne by customer'
+        notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
       },
       dayRental: {
-        perDay: '₹1,600/day',
-        runningKm: '₹11/km',
+        perDay: '₹1,600 / Day',
+        runningKm: '₹11 / Km',
         minKm: '250 km',
-        kmCharges: '₹13/km',
+        kmCharges: '₹11/km',
         terms: 'Tollgate, parking, driver allowance, hills & state permit extra'
       }
     },
@@ -121,13 +121,13 @@ export const DEFAULT_CATALOG = {
         oneWay: '₹18/km (One Way)',
         minKm: '300 km / Day',
         driverBatta: '₹400 / Day',
-        notes: 'Tollgate, parking, permit charges borne by customer'
+        notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
       },
       dayRental: {
-        perDay: '₹2,200/day',
-        runningKm: '₹12/km',
+        perDay: '₹2,200 / Day',
+        runningKm: '₹12 / Km',
         minKm: '300 km',
-        kmCharges: '₹18/km',
+        kmCharges: '₹12/km',
         terms: 'Tollgate, parking, driver allowance, hills & state permit extra'
       }
     },
@@ -155,19 +155,19 @@ export const DEFAULT_CATALOG = {
         oneWay: '₹19/km (One Way)',
         minKm: '300 km / Day',
         driverBatta: '₹500 / Day',
-        notes: 'Tollgate, parking, permit charges borne by customer'
+        notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
       },
       dayRental: {
-        perDay: '₹2,200/day',
-        runningKm: '₹12/km',
+        perDay: '₹2,200 / Day',
+        runningKm: '₹12 / Km',
         minKm: '300 km',
-        kmCharges: '₹18/km',
+        kmCharges: '₹12/km',
         terms: 'Tollgate, parking, driver allowance, hills & state permit extra'
       }
     },
     {
       id: 'innova-crysta',
-      name: 'Toyota Innova Crysta',
+      name: 'Toyota Innova Crysta AC',
       category: 'VIP Luxury',
       seats: '7 Passengers',
       seatsCount: '7 Seats',
@@ -189,24 +189,24 @@ export const DEFAULT_CATALOG = {
         oneWay: '₹22/km (One Way)',
         minKm: '300 km / Day',
         driverBatta: '₹500 / Day',
-        notes: 'Tollgate, parking, permit charges borne by customer'
+        notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
       },
       dayRental: {
-        perDay: '₹2,600/day',
-        runningKm: '₹16/km',
+        perDay: '₹2,600 / Day',
+        runningKm: '₹16 / Km',
         minKm: '300 km',
-        kmCharges: '₹20/km',
+        kmCharges: '₹16/km',
         terms: 'Tollgate, parking, driver allowance, hills & state permit extra'
       }
     },
     {
       id: 'tempo-12',
-      name: 'Tempo Traveller AC (12 Seater)',
+      name: 'Tempo Traveller AC (14 Seater)',
       category: 'Group Minibus',
-      seats: '12 Passengers',
-      seatsCount: '12 Seats',
+      seats: '14 Passengers',
+      seatsCount: '14 Seats',
       luggage: 'Heavy duty top carrier',
-      bagsCount: '10+ Bags',
+      bagsCount: '12+ Bags',
       ac: 'Pushback AC',
       price: '₹23/km',
       ratePerKm: 23,
@@ -217,19 +217,19 @@ export const DEFAULT_CATALOG = {
       runningKmRate: 17,
       carPhoto: '/images/cars/tempo.webp',
       recommended: false,
-      features: ['12 Pushback luxury seats', 'Group pilgrimage & marriage', 'Individual AC vents', 'Audio/LED setup'],
+      features: ['14 Pushback luxury seats', 'Group pilgrimage & marriage', 'Individual AC vents', 'Audio/LED setup'],
       outstation: {
         rate: '₹23/km (Round Trip)',
         oneWay: '₹25/km (One Way)',
         minKm: '350 km / Day',
         driverBatta: '₹600 / Day',
-        notes: 'Tollgate, parking, permit charges borne by customer'
+        notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
       },
       dayRental: {
-        perDay: '₹2,700/day',
-        runningKm: '₹17/km',
+        perDay: '₹2,700 / Day',
+        runningKm: '₹17 / Km',
         minKm: '350 km',
-        kmCharges: '₹23/km',
+        kmCharges: '₹17/km',
         terms: 'Tollgate, parking, driver allowance, hills & state permit extra'
       }
     },
@@ -257,13 +257,13 @@ export const DEFAULT_CATALOG = {
         oneWay: '₹32/km (One Way)',
         minKm: '350 km / Day',
         driverBatta: '₹700 / Day',
-        notes: 'Tollgate, parking, permit charges borne by customer'
+        notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
       },
       dayRental: {
-        perDay: '₹2,900/day',
-        runningKm: '₹18/km',
+        perDay: '₹2,900 / Day',
+        runningKm: '₹18 / Km',
         minKm: '350 km',
-        kmCharges: '₹30/km',
+        kmCharges: '₹18/km',
         terms: 'Tollgate, parking, driver allowance, hills & state permit extra'
       }
     }
@@ -530,14 +530,13 @@ export function computeFareLocal({ tripType = 'outstation_round', vehicleId = 'd
   if (tripType === 'day_rental') {
     const dayRentTotal = vehicle.dayRent * numDays;
     const kmTotal = rawKm * vehicle.runningKmRate;
-    const batta = vehicle.driverBatta * numDays;
     return {
       vehicle,
       billableKm: rawKm,
-      driverBatta: batta,
-      estimatedTotal: dayRentTotal + kmTotal + batta,
-      breakdown: `${numDays} day(s) × ₹${vehicle.dayRent}/day + ${rawKm} km × ₹${vehicle.runningKmRate}/km + ₹${batta} driver batta`,
-      extraNotes: 'Tollgate, parking, hills & state permit extra as actuals.'
+      driverBatta: 0,
+      estimatedTotal: dayRentTotal + kmTotal,
+      breakdown: `${numDays} day(s) × ₹${vehicle.dayRent}/day + ${rawKm} km × ₹${vehicle.runningKmRate}/km`,
+      extraNotes: 'Tollgate, parking, driver allowance, hills & state permit extra as actuals.'
     };
   }
 

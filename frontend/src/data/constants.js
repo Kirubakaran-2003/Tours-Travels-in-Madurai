@@ -97,5 +97,5 @@ export const TRIP_TYPES = [
   { id: 'outstation_oneway', label: 'Outstation One-Way Drop', tamil: 'ஒரு வழிப் பயணம்' },
   { id: 'local', label: 'Local Sightseeing (8 Hr / 80 Km)', tamil: 'மதுரை உள்ளூர் சுற்றுலா' },
   { id: 'airport', label: 'Madurai Airport / Station Transfer', tamil: 'விமான நிலையம் / ரயில் நிலையம்' },
-  { id: 'day_rental', label: 'Multi-Day Package (4-5 Days)', tamil: 'பல நாள் சுற்றுலா பேக்கேஜ்' }
+  { id: 'day_rental', label: 'Outstation Package (Per Day Rent + Km)', tamil: 'அவுட்ஸ்டேஷன் நாள் வாடகை + கி.மீ பேக்கேஜ்' }
 ];

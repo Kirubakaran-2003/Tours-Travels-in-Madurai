@@ -68,13 +68,13 @@ function mapVehicle(row) {
       oneWay: `₹${row.one_way_rate}/km (One Way)`,
       minKm: `${row.min_km_per_day} km / Day`,
       driverBatta: `₹${row.driver_batta} / Day`,
-      notes: 'Tollgate, parking, permit charges borne by customer'
+      notes: 'Tollgate, parking, driver allowance, hills & state permit extra'
     },
     dayRental: {
-      perDay: `₹${row.day_rent.toLocaleString('en-IN')}/day`,
-      runningKm: `₹${row.running_km_rate}/km`,
+      perDay: `₹${row.day_rent.toLocaleString('en-IN')} / Day`,
+      runningKm: `₹${row.running_km_rate} / Km`,
       minKm: `${row.min_km_per_day} km`,
-      kmCharges: `₹${row.rate_per_km}/km`,
+      kmCharges: `₹${row.running_km_rate}/km`,
       terms: row.terms
     }
   };
@@ -152,16 +152,15 @@ function computeFareEstimate({ tripType, vehicle, distanceKm, days }) {
   if (tripType === 'day_rental') {
     const dayRentTotal = vehicle.day_rent * numDays;
     const kmTotal = rawKm * vehicle.running_km_rate;
-    const battaTotal = vehicle.driver_batta * numDays;
     return {
       tripType,
       billableKm: rawKm,
       days: numDays,
       kmCharge: dayRentTotal + kmTotal,
-      driverBatta: battaTotal,
-      estimatedTotal: dayRentTotal + kmTotal + battaTotal,
-      breakdown: `${numDays} day(s) × ₹${vehicle.day_rent}/day + ${rawKm} km × ₹${vehicle.running_km_rate}/km + ₹${battaTotal} driver batta`,
-      extraNotes: 'Tollgate, parking, hills & state permit extra as actuals.'
+      driverBatta: 0,
+      estimatedTotal: dayRentTotal + kmTotal,
+      breakdown: `${numDays} day(s) × ₹${vehicle.day_rent}/day + ${rawKm} km × ₹${vehicle.running_km_rate}/km`,
+      extraNotes: 'Tollgate, parking, driver allowance, hills & state permit extra as actuals.'
     };
   }
 

@@ -135,17 +135,17 @@ function seedInitialData() {
 
     const seedVehicles = [
       [
-        'dzire', 'Swift Dzire AC', 'Sedan', 'Up to 4 passengers', '4 Seats',
+        'dzire', 'Swift Dzire AC (Sedan 4+1)', 'Sedan', '4+1 Capacity', '4+1 Seats',
         '2 Large Bags', '2 Bags', 'Air conditioning', '₹13/km',
         13, 14, 250, 300, 1600, 11, '/images/cars/dzire.webp', 0,
-        JSON.stringify(['Up to 4 passengers', 'Air conditioning', 'Sedan comfort', 'Clean & sanitized']),
+        JSON.stringify(['4+1 Seating Capacity', 'Air conditioning', 'Sedan comfort', 'Clean & sanitized']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 1
       ],
       [
-        'etios', 'Toyota Etios AC', 'Sedan', 'Up to 4 passengers', '4 Seats',
+        'etios', 'Toyota Etios AC (Sedan 4+1)', 'Sedan', '4+1 Capacity', '4+1 Seats',
         'Extra Large Boot', '3 Bags', 'Air conditioning', '₹13/km',
         13, 14, 250, 300, 1600, 11, '/images/cars/etios.webp', 0,
-        JSON.stringify(['Up to 4 passengers', 'Spacious legroom', 'Huge luggage space', 'Smooth highway drive']),
+        JSON.stringify(['4+1 Seating Capacity', 'Spacious legroom', 'Huge luggage space', 'Smooth highway drive']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 2
       ],
       [
@@ -163,17 +163,17 @@ function seedInitialData() {
         'Tollgate, parking, driver allowance, hills & state permit extra', 4
       ],
       [
-        'innova-crysta', 'Toyota Innova Crysta', 'VIP Luxury', '7 Passengers', '7 Seats',
+        'innova-crysta', 'Toyota Innova Crysta AC', 'VIP Luxury', '7 Passengers', '7 Seats',
         'Large Luggage Room', '4 Bags', 'High power dual AC', '₹20/km',
         20, 22, 300, 500, 2600, 16, '/images/cars/crysta.webp', 1,
         JSON.stringify(['VIP Reclining seats', 'Premium interiors', 'Ultra silent cabin', 'Long distance king']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 5
       ],
       [
-        'tempo-12', 'Tempo Traveller AC (12 Seater)', 'Group Minibus', '12 Passengers', '12 Seats',
-        'Heavy duty top carrier', '10+ Bags', 'Pushback AC', '₹23/km',
+        'tempo-12', 'Tempo Traveller AC (14 Seater)', 'Group Minibus', '14 Passengers', '14 Seats',
+        'Heavy duty top carrier', '12+ Bags', 'Pushback AC', '₹23/km',
         23, 25, 350, 600, 2700, 17, '/images/cars/tempo.webp', 0,
-        JSON.stringify(['12 Pushback luxury seats', 'Group pilgrimage & marriage', 'Individual AC vents', 'Audio/LED setup']),
+        JSON.stringify(['14 Pushback luxury seats', 'Group pilgrimage & marriage', 'Individual AC vents', 'Audio/LED setup']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 6
       ],
       [
@@ -317,15 +317,22 @@ function seedInitialData() {
   const updPkgImg = db.prepare('UPDATE packages SET image = ? WHERE id = ?');
   for (const [id, img] of pkgImages) updPkgImg.run(img, id);
 
-  const vehicleImages = [
-    ['dzire', '/images/cars/dzire.webp'],
-    ['etios', '/images/cars/etios.webp'],
-    ['suv', '/images/cars/ertiga.webp'],
-    ['innova', '/images/cars/innova.webp'],
-    ['innova-crysta', '/images/cars/crysta.webp'],
-    ['tempo-12', '/images/cars/tempo.webp'],
-    ['tempo-18', '/images/cars/tempo.webp']
+  const vehicleUpdates = [
+    ['dzire', 'Swift Dzire AC (Sedan 4+1)', '4+1 Capacity', '4+1 Seats', 1600, 11, JSON.stringify(['4+1 Seating Capacity', 'Air conditioning', 'Sedan comfort', 'Clean & sanitized']), '/images/cars/dzire.webp'],
+    ['etios', 'Toyota Etios AC (Sedan 4+1)', '4+1 Capacity', '4+1 Seats', 1600, 11, JSON.stringify(['4+1 Seating Capacity', 'Spacious legroom', 'Huge luggage space', 'Smooth highway drive']), '/images/cars/etios.webp'],
+    ['suv', 'Maruti Ertiga AC', 'Up to 6-7 passengers', '6-7 Seats', 2200, 12, JSON.stringify(['Up to 6-7 passengers', 'Dual air conditioning', 'Foldable 3rd row', 'Family trip favorite']), '/images/cars/ertiga.webp'],
+    ['innova', 'Toyota Innova AC', '7 Passengers', '7 Seats', 2200, 12, JSON.stringify(['Captain seats', 'Long journey comfort', 'High highway stability', 'Ample boot space']), '/images/cars/innova.webp'],
+    ['innova-crysta', 'Toyota Innova Crysta AC', '7 Passengers', '7 Seats', 2600, 16, JSON.stringify(['VIP Reclining seats', 'Premium interiors', 'Ultra silent cabin', 'Long distance king']), '/images/cars/crysta.webp'],
+    ['tempo-12', 'Tempo Traveller AC (14 Seater)', '14 Passengers', '14 Seats', 2700, 17, JSON.stringify(['14 Pushback luxury seats', 'Group pilgrimage & marriage', 'Individual AC vents', 'Audio/LED setup']), '/images/cars/tempo.webp'],
+    ['tempo-18', 'Tempo Traveller AC (18 Seater)', '18 Passengers', '18 Seats', 2900, 18, JSON.stringify(['18 Pushback luxury seats', 'Spacious 2x1 seating layout', 'Large group holiday special', 'Audio/LED setup']), '/images/cars/tempo.webp']
   ];
-  const updVehImg = db.prepare('UPDATE vehicles SET car_photo = ? WHERE id = ?');
-  for (const [id, img] of vehicleImages) updVehImg.run(img, id);
+  const updVeh = db.prepare(`
+    UPDATE vehicles
+    SET name = ?, seats = ?, seats_count = ?, day_rent = ?, running_km_rate = ?,
+        features_json = ?, car_photo = ?, terms = 'Tollgate, parking, driver allowance, hills & state permit extra'
+    WHERE id = ?
+  `);
+  for (const [id, name, seats, seatsCount, dayRent, runKm, feats, photo] of vehicleUpdates) {
+    updVeh.run(name, seats, seatsCount, dayRent, runKm, feats, photo, id);
+  }
 }

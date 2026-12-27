@@ -15,7 +15,7 @@ export default function VehiclesPage({ lang, catalog }) {
     <div className="bg-ambient-mesh min-h-screen text-slate-800">
       <PageBanner
         title={tr.vehiclesTitle}
-        subtitle="Low price Sedan taxi (Swift Dzire & Etios 4 seater), 7 seater Innova Crysta hire in Madurai, and 12 & 17 seater luxury Tempo Traveller rentals."
+        subtitle="Low price Sedan AC (4+1) (Swift Dzire & Etios), Innova AC, Innova Crysta AC, and 14 & 18 seater Tempo Traveller outstation packages in Madurai."
         badge="Zero Hidden Charges"
         bgImage="/images/hero/madurai_city_by_night.jpg"
       />
@@ -71,9 +71,9 @@ export default function VehiclesPage({ lang, catalog }) {
                           : v.id === 'innova'
                           ? '7 seater Innova taxi in Madurai for comfortable family pilgrimage circuits.'
                           : v.id === 'tempo-12'
-                          ? '12 seater luxury Tempo Traveller on rent in Madurai for family & Rameswaram tours.'
+                          ? '14 seater Tempo Traveller AC on rent in Madurai — Per Day Rent ₹2,700 & ₹17/km running km.'
                           : v.id === 'tempo-18'
-                          ? '17/18 seater Tempo Traveller hire in Madurai for marriage & large group tours.'
+                          ? '18 seater Tempo Traveller AC hire in Madurai — Per Day Rent ₹2,900 & ₹18/km running km.'
                           : 'Family SUV cab booking in Madurai for hill stations & temple tours.'}
                       </p>
                     </div>
@@ -90,12 +90,15 @@ export default function VehiclesPage({ lang, catalog }) {
                     <div className="flex justify-between"><span>Driver Batta:</span><strong>{v.outstation?.driverBatta}</strong></div>
                   </div>
 
-                  <div className="bg-amber-50/70 rounded-2xl p-4 space-y-1.5 text-xs border border-amber-200/60">
+                  <div className="bg-amber-50/80 rounded-2xl p-4 space-y-1.5 text-xs border border-amber-300/70">
                     <div className="font-black text-amber-900 uppercase text-[10px] tracking-wider">
-                      4-5 Day Package Rental
+                      Outstation Package
                     </div>
-                    <div className="flex justify-between"><span>Day Rent:</span><strong>{v.dayRental?.perDay}</strong></div>
-                    <div className="flex justify-between"><span>Running Km:</span><strong>{v.dayRental?.runningKm}</strong></div>
+                    <div className="flex justify-between"><span>Per Day Rent:</span><strong>{v.dayRental?.perDay}</strong></div>
+                    <div className="flex justify-between"><span>Running Kilometre:</span><strong>{v.dayRental?.runningKm}</strong></div>
+                    <div className="pt-1.5 border-t border-amber-200/70 text-[11px] font-semibold text-amber-900/90 leading-snug">
+                      {v.dayRental?.terms}
+                    </div>
                   </div>
 
                   <ul className="space-y-1.5">

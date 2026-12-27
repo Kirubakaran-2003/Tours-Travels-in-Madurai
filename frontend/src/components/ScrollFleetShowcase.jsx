@@ -125,12 +125,17 @@ export default function ScrollFleetShowcase({ vehicles = [] }) {
               <em>{active.bagsCount}</em>
             </label>
             <label>
-              Rate
+              Outstation Pkg
               <i>
                 <b style={{ width: clamp(priceNum / 30, 0.15, 1) * 100 + '%' }} />
               </i>
-              <em>{active.price}</em>
+              <em>
+                {active.dayRental?.perDay} + {active.dayRental?.runningKm}
+              </em>
             </label>
+          </div>
+          <div style={{ fontSize: '.72rem', color: '#cbd5e1', marginTop: 4 }}>
+            {active.dayRental?.terms}
           </div>
           <button
             type="button"
