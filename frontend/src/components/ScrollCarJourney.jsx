@@ -20,11 +20,11 @@ const FLEET_MINI = [
 ];
 
 const JOURNEY_STOPS = [
-  ['Madurai', 'The temple city of Meenakshi Amman', '/images/destinations/madurai_journey.webp', CAR_ASSETS.dzire, 'Dzire Sedan'],
-  ['Kodaikanal', 'Princess of hill stations, misty lake views', '/images/destinations/kodaikanal.webp', CAR_ASSETS.ertiga, 'Ertiga MPV'],
-  ['Munnar', 'Endless tea gardens in the clouds', '/images/destinations/munnar.webp', CAR_ASSETS.innova, 'Innova'],
-  ['Rameswaram', 'Sacred temple beside the Pamban Bridge', '/images/destinations/rameswaram.webp', CAR_ASSETS.crysta, 'Innova Crysta'],
-  ['Kanyakumari', "Sunset at the land's end", '/images/destinations/kanyakumari.webp', CAR_ASSETS.tempo, 'Tempo Traveller']
+  ['Madurai', 'The temple city of Meenakshi Amman', '/images/destinations/journey_madurai.jpg', CAR_ASSETS.dzire, 'Dzire Sedan'],
+  ['Kodaikanal', 'Princess of hill stations, misty lake views', '/images/destinations/journey_kodaikanal.jpg', CAR_ASSETS.ertiga, 'Ertiga MPV'],
+  ['Munnar', 'Endless tea gardens in the clouds', '/images/destinations/journey_munnar.jpg', CAR_ASSETS.innova, 'Innova'],
+  ['Rameswaram', 'Sacred temple beside the Pamban Bridge', '/images/destinations/journey_rameswaram.jpg', CAR_ASSETS.crysta, 'Innova Crysta'],
+  ['Kanyakumari', "Sunset at the land's end", '/images/destinations/journey_kanyakumari.jpg', CAR_ASSETS.tempo, 'Tempo Traveller']
 ];
 
 const MARKUP = `

@@ -8,7 +8,7 @@ const BUSINESS_INFO = {
   tagline: 'Travel with Trust',
   phone: process.env.BUSINESS_PHONE || '+91 80721 22591',
   whatsapp: process.env.BUSINESS_WHATSAPP || '918072122591',
-  email: process.env.BUSINESS_EMAIL || 'ponnumanim90@gmail.com',
+  email: process.env.BUSINESS_EMAIL || 'toursandtravelsinmadurai0@gmail.com',
   address: '295/2, Santhosh Nagar, Nethaji Street, Vallananthapuram, Avaniapuram, Madurai, Tamil Nadu - 625012',
   cities: [
     'Madurai', 'Chennai', 'Bangalore', 'Coimbatore', 'Rameswaram',
