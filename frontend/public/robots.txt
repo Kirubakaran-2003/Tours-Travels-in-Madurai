@@ -10,4 +10,4 @@ Disallow: /api/
 User-agent: Googlebot-Image
 Allow: /images/
 
-Sitemap: https://www.toursandtravelsinmadurai.in/sitemap.xml
+Sitemap: https://toursandtravelsinmadurai.in/sitemap.xml

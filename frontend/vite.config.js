@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const DEFAULT_SITE_URL = 'https://www.toursandtravelsinmadurai.in';
+const DEFAULT_SITE_URL = 'https://toursandtravelsinmadurai.in';
 
 function siteUrlPlugin() {
   return {
