@@ -144,3 +144,25 @@ body:not(.go){overflow:hidden}
 .rl-live,.rl-chips span,.ps-card,.ps-pt li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .rl-live,.rl-chips span{background:#020617cc!important}
 .ps-card{background:#0a1220f0!important}
+
+/* === Mobile Live Journey & Sticky Section Responsive Fit === */
+@media (max-width:639px){
+  .st-s{top:64px;height:calc(100vh - 64px)}
+  @supports (height:100dvh){.st-s{height:calc(100dvh - 64px)}}
+}
+@media (max-width:767px){
+  .rl-poles{display:none!important}
+  #rl-bgs{background:#0b1220}
+  .rl-bg{top:10%!important;right:0!important;bottom:0!important;left:0!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
+  .rl-bg img{width:100%!important;height:100%;object-fit:cover}
+  .rl-hud{top:8px;padding:0 8px}
+  .rl-hud h2{font-size:clamp(1.7rem,8vw,2.35rem);margin-top:2px}
+  .rl-hud p{font-size:.75rem;margin-top:1px}
+  .rl-trk{height:32px;margin-top:5px}
+  .rl-chips{gap:4px;margin-top:2px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .rl-chips span{padding:3px 8px;font-size:.64rem;white-space:nowrap}
+  .rl-road{height:64px}
+  .rl-dash{top:30px;height:4px}
+  .rl-carw{width:min(168px,40vw);right:78px!important;bottom:8px}
+  .rl-flare{width:32vmin;height:32vmin}
+}

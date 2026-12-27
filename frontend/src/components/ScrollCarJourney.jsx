@@ -70,7 +70,8 @@ export default function ScrollCarJourney() {
 
     const q = (id) => root.querySelector('#' + id);
     let vw = window.innerWidth;
-    let vh = window.innerHeight - 80;
+    let navH = vw < 640 ? 64 : 80;
+    let vh = window.innerHeight - navH;
     let ticking = false;
 
     const stA = q('st-a');
@@ -100,7 +101,8 @@ export default function ScrollCarJourney() {
     let hW = 1;
     const syncHeights = () => {
       vw = window.innerWidth;
-      vh = window.innerHeight - 80;
+      navH = vw < 640 ? 64 : 80;
+      vh = window.innerHeight - navH;
       hA = Math.max(1, (stA?.offsetHeight || 0) - vh);
       hJ = Math.max(1, (stJ?.offsetHeight || 0) - vh);
       hW = Math.max(1, (stW?.offsetHeight || 0) - vh);
@@ -111,7 +113,7 @@ export default function ScrollCarJourney() {
       if (!el || trackSpan <= 0) return -1;
       const r = el.getBoundingClientRect();
       if (r.bottom < -40 || r.top > window.innerHeight + 40) return -1;
-      return clamp(-(r.top - 80) / trackSpan, 0, 1);
+      return clamp(-(r.top - navH) / trackSpan, 0, 1);
     };
 
     const asv = q('st-asv');
@@ -137,6 +139,7 @@ export default function ScrollCarJourney() {
     }
 
     const bgsEl = q('rl-bgs');
+    const bgImgs = [];
     const bgDivs = JOURNEY_STOPS.map((stop, idx) => {
       const wrap = document.createElement('div');
       wrap.className = 'rl-bg';
@@ -148,6 +151,7 @@ export default function ScrollCarJourney() {
       img.decoding = 'async';
       wrap.appendChild(img);
       bgsEl.appendChild(wrap);
+      bgImgs.push(img);
       return wrap;
     });
 
@@ -244,7 +248,13 @@ export default function ScrollCarJourney() {
             const c = clamp(d, -0.3, 1.3);
             bg.style.visibility = 'visible';
             bg.style.opacity = op.toFixed(3);
-            bg.style.transform = `translate3d(${((0.5 - c) * 2.5).toFixed(2)}%,0,0)`;
+            if (vw < 768) {
+              bg.style.transform = 'none';
+              bgImgs[idx].style.objectPosition = `${(24 + clamp(d, 0, 1) * 52).toFixed(1)}% center`;
+            } else {
+              bg.style.transform = `translate3d(${((0.5 - c) * 2.5).toFixed(2)}%,0,0)`;
+              bgImgs[idx].style.objectPosition = 'center center';
+            }
             bg.style.zIndex = String(idx);
           } else {
             bg.style.visibility = 'hidden';
