@@ -96,6 +96,30 @@ export default function BrandIntro() {
       document.body.appendChild(pgb);
     }
 
+    // Scroll reveal IntersectionObserver + zero-DOM-scan fallback
+    const revealSelector =
+      '.premium-card, main h1, main h2, main h3, footer h4';
+    let ioStarted = false;
+    const pending = new Set();
+    const unrevealed = new Set();
+
+    const revealElement = (el) => {
+      if (!el || !unrevealed.has(el)) return;
+      unrevealed.delete(el);
+      el.dataset.rvd = 'done';
+      io.unobserve(el);
+      el.setAttribute('data-rv', 'in');
+      if (el.tagName === 'H2') {
+        el.classList.add('hx-ul');
+        el.style.setProperty(
+          '--ulm',
+          getComputedStyle(el).textAlign === 'center' ? '10px auto 0' : '10px 0 0'
+        );
+        setTimeout(() => el.classList.add('hx-ulon'), 40);
+      }
+      setTimeout(() => el.removeAttribute('data-rv'), 900);
+    };
+
     let scrollTick = false;
     const onScroll = () => {
       if (scrollTick) return;
@@ -105,32 +129,27 @@ export default function BrandIntro() {
         const doc = document.documentElement;
         const ratio = doc.scrollTop / Math.max(1, doc.scrollHeight - window.innerHeight);
         pgb.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio)).toFixed(4)})`;
+        if (ioStarted && unrevealed.size > 0) {
+          const cutoff = window.innerHeight + 120;
+          unrevealed.forEach((el) => {
+            if (!el.isConnected) {
+              unrevealed.delete(el);
+              return;
+            }
+            if (el.getBoundingClientRect().top < cutoff) {
+              revealElement(el);
+            }
+          });
+        }
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-
-    // Scroll reveal IntersectionObserver
-    const revealSelector =
-      '.premium-card, main h1, main h2, main h3, footer h4';
-    let ioStarted = false;
-    const pending = new Set();
 
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const el = entry.target;
-            io.unobserve(el);
-            el.setAttribute('data-rv', 'in');
-            if (el.tagName === 'H2') {
-              el.classList.add('hx-ul');
-              el.style.setProperty(
-                '--ulm',
-                getComputedStyle(el).textAlign === 'center' ? '10px auto 0' : '10px 0 0'
-              );
-              setTimeout(() => el.classList.add('hx-ulon'), 40);
-            }
-            setTimeout(() => el.removeAttribute('data-rv'), 900);
+            revealElement(entry.target);
           }
         }),
       { threshold: 0.01, rootMargin: '140px 0px' }
@@ -147,8 +166,8 @@ export default function BrandIntro() {
       ];
       targets.forEach((el) => {
         if (
-          el.hasAttribute('data-rv') ||
-          el.dataset.rvd ||
+          unrevealed.has(el) ||
+          el.dataset.rvd === 'done' ||
           el.closest('header,[class*="fixed"],#sp,#home,.st-t,[data-no-rv]')
         ) {
           return;
@@ -158,6 +177,7 @@ export default function BrandIntro() {
         el.style.setProperty('--rd', Math.min(idx, 4) * 0.05 + 's');
         el.style.setProperty('--rtx', (idx % 3 === 0 ? -24 : idx % 3 === 2 ? 24 : 0) + 'px');
         el.setAttribute('data-rv', 'out');
+        unrevealed.add(el);
         if (ioStarted) io.observe(el);
         else pending.add(el);
       });
@@ -197,6 +217,7 @@ export default function BrandIntro() {
       ioStarted = true;
       pending.forEach((el) => io.observe(el));
       pending.clear();
+      onScroll();
       hideTimer = setTimeout(() => {
         sp.classList.add('off');
         sp.remove();
@@ -264,6 +285,12 @@ export default function BrandIntro() {
     return () => {
       clearTimeout(autoTimer);
       clearTimeout(hideTimer);
+      unrevealed.forEach((el) => {
+        el.removeAttribute('data-rv');
+        delete el.dataset.rvd;
+      });
+      unrevealed.clear();
+      pending.clear();
       sp.remove();
       window.removeEventListener('scroll', onScroll);
       mo.disconnect();
