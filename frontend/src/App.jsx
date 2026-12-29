@@ -6,6 +6,7 @@ import FloatingActions from './components/FloatingActions';
 import BrandIntro from './components/BrandIntro';
 import HomePage from './pages/HomePage';
 import { DEFAULT_CATALOG } from './data/catalogFallback';
+import { getRouteSeo } from './data/routeSeo';
 import { api } from './services/api';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -17,10 +18,46 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 
+function setHeadLink(rel, href) {
+  let el = document.querySelector(`link[rel="${rel}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+function setHeadMeta(attr, key, content) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+}
+
+function RouteMetaSync() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const seo = getRouteSeo(pathname);
+    document.title = seo.title;
+    setHeadLink('canonical', seo.canonicalUrl);
+    setHeadMeta('property', 'og:url', seo.canonicalUrl);
+    setHeadMeta('name', 'description', seo.description);
+    setHeadMeta('property', 'og:title', seo.title);
+    setHeadMeta('property', 'og:description', seo.description);
+    setHeadMeta('name', 'twitter:title', seo.title);
+    setHeadMeta('name', 'twitter:description', seo.description);
   }, [pathname]);
   return null;
 }
@@ -44,6 +81,7 @@ export default function App() {
     <BrowserRouter>
       <BrandIntro />
       <ScrollToTop />
+      <RouteMetaSync />
       <div className="min-h-screen flex flex-col">
         <Navbar lang={lang} setLang={setLang} />
         <main className="flex-1">

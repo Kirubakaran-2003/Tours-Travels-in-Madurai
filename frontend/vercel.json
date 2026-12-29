@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/sitemap.xml",
@@ -21,8 +22,18 @@
       "source": "/api/:path*",
       "destination": "https://tours-travels-madurai.onrender.com/api/:path*"
     },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/routes", "destination": "/routes.html" },
+    { "source": "/vehicles", "destination": "/vehicles.html" },
+    { "source": "/packages", "destination": "/packages.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/book", "destination": "/book.html" },
+    { "source": "/booking", "destination": "/booking.html" },
+    { "source": "/calculator", "destination": "/calculator.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms-and-conditions", "destination": "/terms-and-conditions.html" },
     {
-      "source": "/((?!api/|assets/|images/|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!api/|assets/|images/|sitemap\\.xml|robots\\.txt|.*\\.html$).*)",
       "destination": "/index.html"
     }
   ]
