@@ -1,28 +1,27 @@
 # Tours and Travels in Madurai — Full-Stack Web Application
 
-Full-stack Cab Booking, Outstation Tour Packages, Live Fare Estimator, Booking Tracker, and Dispatch Admin Portal built with **React + Vite + Tailwind CSS** (Frontend) and **Node.js + Express + SQLite** (Backend).
+Full-stack Cab Booking, Outstation Tour Packages, and Live Fare Estimator built with **React + Vite + Tailwind CSS** (Frontend) and **Node.js + Express** (Backend).
 
 ## Project Structure
 
 ```
 Tours & Travels in Madurai/
-├── backend/                  # Express API + Node 24 built-in SQLite (node:sqlite)
-│   ├── .env                  # PORT, ADMIN_KEY, DB_PATH, business contact config
+├── backend/                  # Stateless Express API + static catalog
+│   ├── .env                  # PORT and business contact config
 │   ├── .env.example
 │   ├── package.json
 │   └── src/
-│       ├── db/database.js    # SQLite schema & auto-seeded Madurai fleet/routes/packages/reviews
+│       ├── data/catalogData.js  # In-memory Madurai fleet, routes, packages & reviews
 │       ├── routes/
-│       │   ├── publicRoutes.js  # Catalog, Fare Estimator, Bookings, Tracker, Enquiries, Reviews
-│       │   └── adminRoutes.js   # Admin login, stats, booking dispatch, enquiry & tariff updates
+│       │   └── publicRoutes.js  # Catalog, Fare Estimator, WhatsApp Bookings & Enquiries
 │       └── server.js
 ├── frontend/                 # Editable React + Vite + Tailwind CSS app
 │   ├── public/images/        # Hero photos, car cut-outs, and brand logos
 │   ├── index.html
 │   ├── vite.config.js        # Proxies /api -> http://localhost:5000
 │   └── src/
-│       ├── components/       # Navbar (EN/தமிழ்), Footer, HeroSection, FareEstimator, FloatingActions
-│       ├── pages/            # Home, About, Routes, Vehicles, Packages, Book, Track, Contact, Admin
+│       ├── components/       # Navbar (EN/தமிழ்/हिन्दी), Footer, HeroSection, FloatingActions
+│       ├── pages/            # Home, About, Routes, Vehicles, Packages, Book, Contact
 │       ├── data/constants.js
 │       └── services/api.js
 ├── madurai-tours-travels/    # Original standalone static archive (kept intact)
@@ -53,12 +52,9 @@ Tours & Travels in Madurai/
 |--------|----------|-------------|
 | `GET` | `/api/health` | API health check |
 | `GET` | `/api/catalog` | Vehicles, routes, packages, reviews & business info |
-| `POST` | `/api/estimate-fare` | Itemized fare calculator (Round Trip, One-Way, Local, Airport, Day Rental) |
-| `POST` | `/api/bookings` | Creates booking in SQLite, returns `#MBT-XXXX` ID & WhatsApp link |
-| `GET` | `/api/bookings/track?code=MBT-XXXX` | Live booking status & assigned chauffeur |
-| `POST` | `/api/enquiries` | Saves customer quote enquiry |
-| `GET/POST` | `/api/reviews` | Fetch & submit verified customer reviews |
-| `POST` | `/api/admin/login` | Admin login (default passcode in `backend/.env`: `madurai2026`) |
-| `GET/PATCH` | `/api/admin/bookings` | Manage booking status & assign driver |
-| `GET/PATCH` | `/api/admin/enquiries` | Manage customer enquiry status |
-| `GET/PATCH` | `/api/admin/vehicles` | Update per-km rates, driver batta & day rental tariffs |
+| `GET` | `/api/vehicles` | Active fleet & outstation tariffs |
+| `GET` | `/api/routes` | Madurai outstation routes (supports `?q=`) |
+| `GET` | `/api/packages` | Tour packages (supports `?category=`) |
+| `POST` | `/api/estimate-fare` | Itemized fare calculator (Round Trip, One-Way, Local, Airport, Outstation Package) |
+| `POST` | `/api/bookings` | Generates `#MBT-XXXX` ID, fare estimate & WhatsApp booking URL |
+| `POST` | `/api/enquiries` | Generates WhatsApp customer enquiry URL |

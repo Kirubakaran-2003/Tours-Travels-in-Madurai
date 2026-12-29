@@ -1,7 +1,7 @@
 {
   "name": "madurai-tours-backend",
   "version": "1.0.0",
-  "description": "Backend API and SQLite persistence for Tours and Travels in Madurai",
+  "description": "Stateless Express API & WhatsApp booking server for Tours and Travels in Madurai",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

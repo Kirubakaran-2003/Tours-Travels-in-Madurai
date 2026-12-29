@@ -3,10 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
-import { initDatabase } from './db/database.js';
 import publicRoutes from './routes/publicRoutes.js';
-
-initDatabase();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
